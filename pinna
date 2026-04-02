@@ -1,0 +1,134 @@
+export default function StationeryShopWebsite() {
+  const [cartCount, setCartCount] = React.useState(0);
+  const products = [
+    {
+      name: 'Premium Greeting Cards',
+      desc: 'Elegant cards for birthdays, weddings, holidays, and heartfelt messages.',
+      price: 'From $3'
+    },
+    {
+      name: 'Minimalist Notebooks',
+      desc: 'Soft pastel personalized notepads with names, florals, and branding.',
+      price: 'From $8'
+    },
+    {
+      name: 'Elegant Pens & Bookmarks',
+      desc: 'Premium engraved pens perfect for gifts, offices, and events.',
+      price: 'From $5'
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-rose-50 text-gray-800">
+      <header className="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-rose-100">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold tracking-tight">Pinna</h1>
+          <nav className="space-x-6 text-sm font-medium text-gray-600 flex items-center">
+            <span className="px-3 py-1 rounded-full bg-rose-100 text-rose-500">Cart ({cartCount})</span>
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#custom">Custom</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <section id="home" className="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p className="text-sm uppercase tracking-[0.25em] text-rose-400 mb-3">Malta-Based Boutique Gifting</p>
+          <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
+            Premium greeting cards, personalized stationery & boutique gifts
+          </h2>
+          <p className="text-lg text-gray-600 mb-8 max-w-xl">
+            Discover premium greeting cards, personalised greeting cards, minimalist notebooks, elegant pens, and bookmarks. Designed for Malta-based boutique gifting, weddings, events, and thoughtful everyday moments.
+          </p>
+          <div className="flex gap-4">
+            <button className="px-6 py-3 rounded-2xl bg-rose-400 text-white shadow-lg hover:scale-105 transition">
+              Shop Collection
+            </button>
+            <button className="px-6 py-3 rounded-2xl border border-rose-200 bg-white hover:bg-rose-100 transition">
+              Custom Orders
+            </button>
+          </div>
+        </div>
+        <div className="rounded-[2rem] h-[28rem] bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 shadow-xl flex items-center justify-center text-gray-400 text-xl">
+          Premium Product Gallery
+        </div>
+      </section>
+
+      <section id="shop" className="py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <h3 className="text-3xl font-bold mb-2">Boutique Signature Collection</h3>
+          <p className="text-gray-600 mb-10">Handcrafted pieces loved by customers and ideal for thoughtful gifting.</p>
+          <div className="grid md:grid-cols-3 gap-8">
+            {products.map((item) => (
+              <div key={item.name} className="bg-white rounded-[2rem] p-6 shadow-md border border-rose-100 hover:shadow-xl transition">
+                <div className="h-52 rounded-3xl bg-gradient-to-br from-rose-100 to-pink-50 mb-5 flex items-center justify-center text-gray-400">
+                  {item.name}
+                </div>
+                <h4 className="text-xl font-semibold mb-2">{item.name}</h4>
+                <p className="text-gray-600 mb-4">{item.desc}</p>
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-rose-500">{item.price}</span>
+                  <button
+                    onClick={() => setCartCount(cartCount + 1)}
+                    className="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-400 hover:text-white transition"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="custom" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="rounded-[2rem] p-12 bg-white border border-rose-100 shadow-lg">
+          <h3 className="text-3xl font-bold mb-4">Custom wedding & business gift sets</h3>
+          <p className="text-gray-600 max-w-2xl mb-6">
+            Create matching stationery bundles with greeting cards, floral notepads, and engraved pens.
+            Ideal for event favors, premium gifting, and branded office sets.
+          </p>
+          <button className="px-6 py-3 rounded-2xl bg-gray-900 text-white">
+            Start Your Design
+          </button>
+        </div>
+      </section>
+
+      <section className="max-w-4xl mx-auto px-6 pb-20">
+        <div className="mb-8 rounded-[2rem] p-6 bg-amber-50 border border-amber-200">
+          <p className="text-lg font-semibold">Special Offer: Buy any 5 items and get FREE postage across Malta via registered mail.</p>
+          <p className="text-sm text-gray-600 mt-2">Shipping cost is automatically calculated by total package weight for smaller orders.</p>
+        </div>
+        <div className="rounded-[2rem] p-10 bg-rose-100/60 border border-rose-200">
+          <h3 className="text-3xl font-bold mb-4">Secure website checkout</h3>
+          <p className="text-gray-600 mb-6">
+            Customers can place orders directly on your website by filling in their contact, delivery, and payment details.
+            Malta registered mail postage is calculated based on order weight.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4 mb-6">
+            <input placeholder="Full Name" className="p-3 rounded-xl border border-rose-200 bg-white" />
+            <input placeholder="Email Address" className="p-3 rounded-xl border border-rose-200 bg-white" />
+            <input placeholder="Phone Number" className="p-3 rounded-xl border border-rose-200 bg-white" />
+            <input placeholder="Delivery Address in Malta" className="p-3 rounded-xl border border-rose-200 bg-white" />
+          </div>
+          <div className="mb-6 rounded-2xl bg-white p-4 border border-rose-200">
+            <p className="font-medium">Postage estimate</p>
+            <p className="text-sm text-gray-600">Calculated automatically from total order weight and MaltaPost registered mail rates.</p>
+          </div>
+          <button className="px-6 py-3 rounded-2xl bg-rose-400 text-white shadow-lg hover:scale-105 transition">
+            Enter Delivery Details & Checkout
+          </button>
+        </div>
+      </section>
+
+      <footer id="contact" className="border-t border-rose-100 py-10 bg-white/60">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-4 text-sm text-gray-600">
+          <p>© 2026 Pinna • Crafted with love</p>
+          <p>Instagram • WhatsApp Orders • Email Support</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
